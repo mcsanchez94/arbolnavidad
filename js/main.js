@@ -36,8 +36,10 @@ const CONFIG = {
 
   // ---------------------- ESCENA BÁSICA ------------------------------
   const contenedor = document.getElementById('escena');
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Móvil: menos carga gráfica (menos copos, fotos más pequeñas, sombras ligeras)
+  const MOVIL = Math.min(window.innerWidth, window.innerHeight) < 600 || window.matchMedia('(pointer: coarse)').matches;
+  const renderer = new THREE.WebGLRenderer({ antialias: !MOVIL });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, MOVIL ? 1.5 : 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -79,7 +81,7 @@ const CONFIG = {
   const luna = new THREE.DirectionalLight(0xcfe0ff, 1.1);
   luna.position.set(6, 12, 8);
   luna.castShadow = true;
-  luna.shadow.mapSize.set(2048, 2048);
+  luna.shadow.mapSize.set(MOVIL ? 1024 : 2048, MOVIL ? 1024 : 2048);
   luna.shadow.camera.left = -8;
   luna.shadow.camera.right = 8;
   luna.shadow.camera.top = 10;
@@ -601,7 +603,7 @@ const CONFIG = {
   // ---------------------- NIEVE CAYENDO ------------------------------
   let nieve;
   {
-    const N = 1500;
+    const N = MOVIL ? 600 : 1500;
     const pos = new Float32Array(N * 3);
     const vel = new Float32Array(N);
     for (let i = 0; i < N; i++) {
@@ -639,7 +641,7 @@ const CONFIG = {
       if (!g.foto || g.demo || !puedeTexturas) return resolve(null);
       const img = new Image();
       img.onload = () => {
-        const k = Math.min(1, 512 / Math.max(img.width, img.height));
+        const k = Math.min(1, (MOVIL ? 384 : 512) / Math.max(img.width, img.height));
         const cv = document.createElement('canvas');
         cv.width = Math.round(img.width * k);
         cv.height = Math.round(img.height * k);
@@ -692,7 +694,7 @@ const CONFIG = {
     const conFoto = GRADOS.filter(g => g.textura);
     if (!conFoto.length) return;
     // Al menos ~30 fotos en el cielo, repitiendo si hay pocos grados
-    const total = Math.min(48, Math.max(30, conFoto.length * 2));
+    const total = MOVIL ? 18 : Math.min(48, Math.max(30, conFoto.length * 2));
     for (let i = 0; i < total; i++) crearFotoCayendo(conFoto[i % conFoto.length]);
   });
 

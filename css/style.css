@@ -386,3 +386,24 @@ html, body {
   text-shadow: 0 1px 6px rgba(0, 0, 0, .7);
 }
 @media (max-width: 520px) { #frase { font-size: 13px; } }
+
+/* ---------- Optimización para móvil ---------- */
+@media (max-width: 600px) {
+  #cabecera { padding: 12px 12px 0; }
+  #titulo { font-size: 28px; }
+  #subtitulo { font-size: 13px; }
+  #frase { font-size: 12px; line-height: 1.3; margin-top: 4px; }
+  #pista { bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 94vw; }
+  #btn-juego, #btn-sorpresa { bottom: calc(56px + env(safe-area-inset-bottom)); }
+}
+/* Móvil en horizontal: poca altura, se oculta la frase y se compacta todo */
+@media (max-height: 480px) {
+  #cabecera { padding-top: 6px; }
+  #titulo { font-size: 22px; }
+  #subtitulo { font-size: 12px; }
+  #frase { display: none; }
+  #pista { display: none; }
+  #btn-juego, #btn-sorpresa { top: 8px; bottom: auto; padding: 6px 10px; font-size: 12px; }
+  #btn-juego { right: 8px; left: auto; }
+  #btn-sorpresa { top: 46px; right: 8px; left: auto; }
+}
