@@ -33,6 +33,10 @@ window.GRADOS = [
         "foto":  "fotos/1%20Farmacia%20y%20Parafarmacia.jpeg"
     },
     {
+        "nombre":  "1º Higiene Bucodental",
+        "foto":  "fotos/1%20Higiene%20Bucodental.jpeg"
+    },
+    {
         "nombre":  "1º Integración Social",
         "foto":  "fotos/1%20Integraci%C3%B3n%20Social.jpeg"
     },
@@ -53,8 +57,8 @@ window.GRADOS = [
         "foto":  "fotos/2%20Acondicionamiento%20F%C3%ADsico.jpeg"
     },
     {
-        "nombre":  "2º Cuidados Auxiliares de Enfermería",
-        "foto":  "fotos/2%20Cuidados%20Auxiliares%20de%20Enfermer%C3%ADa.jpeg"
+        "nombre":  "2º Deporte",
+        "foto":  "fotos/2%20Deporte.jpeg"
     },
     {
         "nombre":  "2º Desarrollo de Aplicaciones Multiplataforma",
@@ -79,10 +83,6 @@ window.GRADOS = [
     {
         "nombre":  "2º Laboratorio Clínico y Biomédico",
         "foto":  "fotos/2%20Laboratorio%20Cl%C3%ADnico%20y%20Biom%C3%A9dico.jpeg"
-    },
-    {
-        "nombre":  "2º Marketing y Publicidad",
-        "foto":  "fotos/2%20Marketing%20y%20Publicidad.jpeg"
     },
     {
         "nombre":  "2º Prótesis Dental",
