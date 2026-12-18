@@ -1,0 +1,6 @@
+# Configuración local de Claude
+.claude/
+
+# Fotos que todavía no tienen el nombre del grado
+fotos/WhatsApp*
+fotos/[0-9].*

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Navidad · Davante-Medac</title>
+  <link rel="stylesheet" href="css/style.css?v=8" />
+
+  <!-- Lista de grados (se genera automáticamente con actualizar-grados.bat) -->
+  <script src="js/grados.js?v=20261217123411"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="escena"></div>
+
+  <!-- Pantalla de carga -->
+  <div id="cargando">
+    <div class="copo">❄</div>
+    <p>Decorando el árbol…</p>
+  </div>
+
+  <!-- Cabecera -->
+  <header id="cabecera">
+    <h1 id="titulo">Feliz Navidad</h1>
+    <p id="subtitulo"></p>
+    <p id="frase"></p>
+  </header>
+
+  <!-- Pista inferior -->
+  <div id="pista">
+    <span id="pista-texto">Haz clic en una bola para descubrir cada grado</span>
+  </div>
+
+  <!-- Etiqueta al pasar el ratón -->
+  <div id="etiqueta"></div>
+
+  <!-- Ventana del grado -->
+  <div id="modal" class="oculto" aria-hidden="true">
+    <div class="modal-fondo" data-cerrar></div>
+    <div class="tarjeta" role="dialog" aria-modal="true" aria-labelledby="modal-nombre">
+      <div class="lazo"></div>
+      <button class="btn-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      <span id="modal-tipo" class="insignia"></span>
+      <h2 id="modal-nombre"></h2>
+      <div class="marco-foto">
+        <img id="modal-foto" alt="" />
+        <div id="modal-sin-foto" class="sin-foto">📷<br />Foto pendiente</div>
+      </div>
+      <div class="navegacion">
+        <button id="btn-anterior" aria-label="Grado anterior">‹ Anterior</button>
+        <span id="modal-posicion"></span>
+        <button id="btn-siguiente" aria-label="Grado siguiente">Siguiente ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón del juego -->
+  <button id="btn-juego" type="button">🎮 Adivina el grado</button>
+  <button id="btn-sorpresa" type="button">🎁 Sorpresa</button>
+
+  <!-- Juego: Adivina el grado -->
+  <div id="juego" class="oculto" aria-hidden="true">
+    <div class="juego-fondo"></div>
+    <div class="juego-panel" role="dialog" aria-modal="true" aria-labelledby="juego-titulo">
+      <button class="btn-cerrar" id="juego-cerrar" aria-label="Salir del juego">✕</button>
+
+      <!-- Portada -->
+      <section id="juego-inicio" class="juego-pantalla">
+        <div class="juego-icono">🎄❓</div>
+        <h2 id="juego-titulo">Adivina el grado</h2>
+        <p>Te enseñamos la foto de una clase y tienes que adivinar de qué grado es.</p>
+        <ul class="juego-reglas">
+          <li>4 opciones por pregunta</li>
+          <li>15 segundos para responder</li>
+          <li>Cuanto más rápido aciertes, más puntos</li>
+        </ul>
+        <p id="juego-record-inicio" class="juego-record"></p>
+        <button class="btn-juego-principal" id="juego-empezar">¡Empezar!</button>
+      </section>
+
+      <!-- Pregunta -->
+      <section id="juego-pregunta" class="juego-pantalla oculta">
+        <div class="juego-marcador">
+          <span id="juego-num"></span>
+          <span id="juego-puntos"></span>
+        </div>
+        <div class="juego-tiempo"><div id="juego-barra"></div></div>
+        <div class="juego-foto"><img id="juego-img" alt="Foto de grupo de una clase" /></div>
+        <p class="juego-enunciado">¿De qué grado es esta clase?</p>
+        <div id="juego-opciones" class="juego-opciones"></div>
+        <p id="juego-feedback" class="juego-feedback"></p>
+        <button class="btn-juego-principal oculta" id="juego-siguiente">Siguiente ›</button>
+      </section>
+
+      <!-- Resultado -->
+      <section id="juego-fin" class="juego-pantalla oculta">
+        <div class="juego-icono" id="juego-fin-icono">🏆</div>
+        <h2 id="juego-fin-titulo"></h2>
+        <p id="juego-fin-texto"></p>
+        <p id="juego-fin-record" class="juego-record"></p>
+        <div class="juego-botones">
+          <button class="btn-juego-principal" id="juego-otra">Jugar otra vez</button>
+          <button class="btn-juego-secundario" id="juego-volver">Volver al árbol</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Script normal (no "module") para que la web funcione también abriendo index.html con doble clic -->
+  <script src="js/main.js?v=11"></script>
+  <script src="js/juego.js?v=5"></script>
+</body>
+</html>
