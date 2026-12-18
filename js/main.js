@@ -451,14 +451,51 @@ const CONFIG = {
       g.userData.bastones = bastones;
       return g;
     };
+    // Los jefes de estudio esquían alrededor del árbol; Curro (director) destaca
     const config = [
-      { r: 7.6, vel: 0.22, fase: 0.5, abrigo: 0x1e88e5, gorro: 0xc8102e, piel: piel[0] },
-      { r: 8.7, vel: -0.18, fase: 2.4, abrigo: 0xe65100, gorro: 0xf2c14e, piel: piel[1] },
-      { r: 9.8, vel: 0.15, fase: 4.3, abrigo: 0x8e24aa, gorro: 0xffffff, piel: piel[2] },
-      { r: 8.2, vel: -0.2, fase: 5.6, abrigo: 0x00897b, gorro: 0xd81b60, piel: piel[0] },
+      { nombre: 'Jessi',  r: 7.4,  vel: 0.22,  fase: 0.5, abrigo: 0x1e88e5, gorro: 0xc8102e, piel: piel[0] },
+      { nombre: 'Sole',   r: 8.5,  vel: -0.18, fase: 2.4, abrigo: 0xe65100, gorro: 0xf2c14e, piel: piel[1] },
+      { nombre: 'Alberto', r: 9.6, vel: 0.15,  fase: 4.3, abrigo: 0x8e24aa, gorro: 0xffffff, piel: piel[2] },
+      { nombre: 'Julio',  r: 8.0,  vel: -0.2,  fase: 5.6, abrigo: 0x00897b, gorro: 0xd81b60, piel: piel[0] },
+      { nombre: 'Dessi',  r: 10.2, vel: -0.14, fase: 1.3, abrigo: 0xd81b60, gorro: 0x1e88e5, piel: piel[1] },
+      { nombre: 'Curro',  r: 9.0,  vel: 0.17,  fase: 3.2, abrigo: 0xb71c1c, gorro: 0xf2c14e, piel: piel[0], director: true },
     ];
+    const etiqueta = (texto, director) => {
+      const cv = document.createElement('canvas');
+      cv.width = 512; cv.height = director ? 192 : 128;
+      const c = cv.getContext('2d');
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      if (director) {
+        c.font = '700 38px Georgia, serif'; c.fillStyle = '#ffe9a8';
+        c.fillText('★ DIRECTOR ★', 256, 40);
+        c.font = '700 84px Georgia, serif';
+        c.shadowColor = 'rgba(242,193,78,.95)'; c.shadowBlur = 24; c.fillStyle = '#f2c14e';
+        c.fillText(texto, 256, 125);
+      } else {
+        c.font = '700 64px "Segoe UI", system-ui, sans-serif';
+        c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 8; c.fillStyle = '#fff';
+        c.fillText(texto, 256, 64);
+      }
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+      sp.scale.set(director ? 3.0 : 2.1, director ? 1.12 : 0.52, 1);
+      return sp;
+    };
     for (const c of config) {
       const e = crear(c.abrigo, c.gorro, c.piel);
+      const et = etiqueta(c.nombre, c.director);
+      if (c.director) {
+        e.scale.setScalar(1.3);
+        // corona dorada
+        const mOro = new THREE.MeshStandardMaterial({ color: 0xf2c14e, metalness: 0.7, roughness: 0.3, emissive: 0x6b4a00, emissiveIntensity: 0.6 });
+        const corona = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.16, 5, 1, true), mOro);
+        corona.material.side = THREE.DoubleSide;
+        corona.position.y = 1.78; e.userData.cuerpo.add(corona);
+        const luz = new THREE.PointLight(0xffd36b, 1.6, 4.5); luz.position.y = 1.2; e.add(luz);
+        et.position.y = 2.75;
+      } else {
+        et.position.y = 2.3;
+      }
+      e.add(et);
       e.userData.cfg = c;
       scene.add(e);
       esquiadores.push(e);
