@@ -77,6 +77,10 @@ window.GRADOS = [
         "foto":  "fotos/2%20Farmacia%20y%20Parafarmacia.jpeg"
     },
     {
+        "nombre":  "2º Higiene Bucodental",
+        "foto":  "fotos/2%20Higiene%20Bucodental.jpeg"
+    },
+    {
         "nombre":  "2º Imagen para el Diagnóstico y Medicina Nuclear",
         "foto":  "fotos/2%20Imagen%20para%20el%20Diagn%C3%B3stico%20y%20Medicina%20Nuclear.jpeg"
     },
