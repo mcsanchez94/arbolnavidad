@@ -395,7 +395,19 @@ const CONFIG = {
     lazoD.position.set(0.72, 0, 0); lazoD.rotation.x = Math.PI / 2;
     brazoMuneco.add(diploma, lazoD);
     muneco.add(brazoMuneco);
-    muneco.position.set(-2.5, 0, 5.2);
+    // cartel con el nombre del muñeco
+    {
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
+      const c = cv.getContext('2d');
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '700 72px Georgia, serif';
+      c.shadowColor = 'rgba(0,0,0,.8)'; c.shadowBlur = 8; c.fillStyle = '#fff';
+      c.fillText('Susi', 256, 64);
+      const et = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+      et.scale.set(2.2, 0.55, 1); et.position.set(0, 3.0, 0);
+      muneco.add(et);
+    }
+    muneco.position.set(-1.7, 0, 5.2);
     muneco.rotation.y = 0.5;
     muneco.scale.setScalar(0.95);
     scene.add(muneco);
